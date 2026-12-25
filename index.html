@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Badam 7 Scoreboard</title>
+<meta name="description" content="A scorecard for Badam 7, the Heart 7 card game.">
+<meta name="theme-color" content="#b5122b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='1' width='24' height='30' rx='4' fill='%23fff'/%3E%3Cpath d='M16 24C9 18 8 15.500 8 13a4 4 0 0 1 8-1.500A4 4 0 0 1 24 13c0 2.500-1 5-8 11z' fill='%23b5122b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="heart" viewBox="0 0 32 30">
+    <path d="M16 30C6 21 0 15.500 0 8.700 0 3.700 3.700 0 8.300 0 11.600 0 14.600 1.900 16 5c1.400-3.100 4.400-5 7.700-5C28.300 0 32 3.700 32 8.700 32 15.500 26 21 16 30z"/>
+  </symbol>
+</svg>
+
+<main>
+  <!-- Home -->
+  <section class="screen" id="home" aria-labelledby="home-title">
+    <div class="fan" id="fan" aria-hidden="true"></div>
+    <h1 id="home-title">Badam 7</h1>
+    <p class="native" lang="hi">बदाम सात</p>
+    <p class="lede">A scorecard for the Heart 7 card game. Deal the cards, keep the points here.</p>
+    <div class="home-actions" id="home-actions"></div>
+    <input type="file" id="file" hidden>
+  </section>
+
+  <!-- New game -->
+  <section class="screen" id="setup" aria-labelledby="setup-title" hidden>
+    <header class="bar">
+      <button class="btn quiet" data-go="home">Back</button>
+    </header>
+    <h2 id="setup-title">Who's playing?</h2>
+    <div class="stepper">
+      <button class="round" id="fewer" aria-label="Remove a player">−</button>
+      <p aria-live="polite"><b id="count">4</b> <span>players</span></p>
+      <button class="round" id="more" aria-label="Add a player">+</button>
+    </div>
+    <div class="editor" id="setup-editor"></div>
+    <label class="switch">
+      <input type="checkbox" id="mid-game">
+      <span class="track"></span>
+      <span>Already mid-game? Enter current points</span>
+    </label>
+    <button class="btn primary wide" id="start">Start game</button>
+  </section>
+
+  <!-- Scoreboard -->
+  <section class="screen" id="game" aria-labelledby="round-title" hidden>
+    <header class="bar">
+      <button class="btn quiet" data-go="home">Home</button>
+      <div class="bar-end">
+        <button class="btn quiet" id="open-players">Players</button>
+        <button class="btn quiet" id="share">Share</button>
+      </div>
+    </header>
+    <div class="round-head">
+      <h2 id="round-title">Round <span id="round-no">1</span></h2>
+      <p id="round-note"></p>
+    </div>
+    <div class="columns">
+      <ol class="board" id="board"></ol>
+      <section class="pad" id="pad" aria-labelledby="pad-title">
+        <h3 id="pad-title">Score sheet</h3>
+        <div class="pad-scroll" id="pad-scroll" tabindex="0" role="region" aria-labelledby="pad-title"></div>
+      </section>
+    </div>
+    <div class="dock">
+      <button class="btn ghost" id="end-game">End game</button>
+      <button class="btn primary" id="open-sheet"></button>
+    </div>
+  </section>
+
+  <!-- Result -->
+  <section class="screen" id="final" aria-labelledby="final-title" hidden>
+    <div class="flip" id="flip">
+      <div class="flip-in">
+        <div class="face back"></div>
+        <div class="face front" id="winner-card"></div>
+      </div>
+    </div>
+    <h2 id="final-title" tabindex="-1"></h2>
+    <p class="lede" id="final-note"></p>
+    <ol class="results" id="results"></ol>
+    <div class="final-actions">
+      <button class="btn primary" id="again">Play again, same players</button>
+      <button class="btn ghost" id="resume">Keep playing</button>
+      <button class="btn ghost" id="share-final">Share result</button>
+      <button class="btn ghost" data-go="home">Home</button>
+    </div>
+  </section>
+</main>
+
+<!-- Round entry -->
+<dialog id="sheet" class="sheet" aria-labelledby="sheet-title">
+  <header>
+    <div>
+      <h2 id="sheet-title"></h2>
+      <p>Add up leftover cards with +, like 13+7+5.</p>
+    </div>
+    <button class="btn quiet dark" data-close>Close</button>
+  </header>
+  <div class="entries" id="entries"></div>
+  <footer>
+    <div class="keypad" id="keypad"></div>
+    <p class="blank-note" id="blank-note" aria-live="polite"></p>
+    <div class="sheet-actions">
+      <button class="btn danger" id="delete-round">Delete round</button>
+      <button class="btn primary" id="commit"></button>
+    </div>
+  </footer>
+</dialog>
+
+<!-- Manage players -->
+<dialog id="players" class="sheet" aria-labelledby="players-title">
+  <header>
+    <div>
+      <h2 id="players-title">Players</h2>
+      <p>The number is the points each player started with.</p>
+    </div>
+    <button class="btn quiet dark" data-close>Cancel</button>
+  </header>
+  <div class="editor on-light with-points" id="players-editor"></div>
+  <footer>
+    <div class="sheet-actions">
+      <button class="btn outline" id="players-add">Add player</button>
+      <button class="btn primary" id="players-save">Save players</button>
+    </div>
+  </footer>
+</dialog>
+
+<!-- Share -->
+<dialog id="share-box" class="sheet" aria-labelledby="share-title">
+  <header>
+    <div>
+      <h2 id="share-title">Share this game</h2>
+      <p>Anyone who opens the link or file gets their own copy of the current points.</p>
+    </div>
+    <button class="btn quiet dark" data-close>Close</button>
+  </header>
+  <div class="share-body">
+    <button class="btn primary wide" id="copy-link">Copy game link</button>
+    <button class="btn outline wide" id="save-file">Save game file</button>
+    <p>To load these points for everyone who visits the site, save the file and upload it over <b>current-game.js</b>.</p>
+  </div>
+</dialog>
+
+<!-- Confirm -->
+<dialog id="ask" class="ask" aria-labelledby="ask-title" aria-describedby="ask-body">
+  <h2 id="ask-title"></h2>
+  <p id="ask-body"></p>
+  <div class="sheet-actions">
+    <button class="btn outline" id="ask-no">Cancel</button>
+    <button class="btn primary" id="ask-yes"></button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" hidden><span></span><button>Undo</button></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<script src="current-game.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
